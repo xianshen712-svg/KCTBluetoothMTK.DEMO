@@ -1,0 +1,75 @@
+plugins {
+    id 'com.android.application'
+    id 'org.greenrobot.greendao'
+}
+
+android {
+    namespace 'com.kct.bluetooth_demo'
+    compileSdkVersion 34
+    defaultConfig {
+        applicationId "com.kct.bluetooth_demo"
+        minSdkVersion 19
+        targetSdkVersion 34
+        versionCode 71
+        versionName "2.3.2"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        manifestPlaceholders = [
+                FunDoSDK_APP_KEY    : "190603g7j",
+                FunDoSDK_APP_SECRET : "jmw",
+        ]
+
+        multiDexEnabled true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    configurations {
+        all {
+            exclude module: 'httpclient'
+            exclude module: 'commons-logging'
+        }
+    }
+}
+
+greendao {
+    schemaVersion 1
+    daoPackage 'com.kct.bluetooth_demo.db.dao'
+    targetGenDir 'src/main/java'
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.aar'])
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
+
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.2'
+    implementation 'com.google.android.material:material:1.4.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    implementation 'net.danlew:android.joda:2.12.1.1'
+    implementation 'oauth.signpost:signpost-core:1.2.1.1'
+    implementation 'oauth.signpost:signpost-commonshttp4:1.2.1.1'
+
+    implementation  'com.facebook.stetho:stetho:1.6.0'
+
+    implementation 'org.greenrobot:eventbus:3.2.0'
+    implementation 'org.greenrobot:greendao:3.2.2'
+    implementation 'com.github.yalantis:ucrop:2.2.7'
+
+    implementation 'com.google.code.gson:gson:2.8.9'
+}

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.kct.bluetooth_demo">
+
+    <!-- 如果App不使用定位权限，在Android 12及以上的系统，建议移除定位权限（设置maxSdkVersion），并设置BLUETOOTH_SCAN权限的neverForLocation属性 -->
+    <!-- <uses-permission -->
+    <!--     android:name="android.permission.BLUETOOTH_SCAN" -->
+    <!--     android:usesPermissionFlags="neverForLocation" -->
+    <!--     tools:targetApi="31" /> -->
+    <!-- <uses-permission -->
+    <!--     android:name="android.permission.ACCESS_COARSE_LOCATION" -->
+    <!--     android:maxSdkVersion="30" /> -->
+    <!-- <uses-permission -->
+    <!--     android:name="android.permission.ACCESS_FINE_LOCATION" -->
+    <!--     android:maxSdkVersion="30" /> -->
+
+<!--    &lt;!&ndash; Android12及之后 扫描蓝牙需要 BLUETOOTH_SCAN 权限 &ndash;&gt;-->
+<!--    <uses-permission-->
+<!--        android:name="android.permission.BLUETOOTH_SCAN"-->
+<!--        tools:targetApi="31" />-->
+<!--    &lt;!&ndash; Android12及之后 连接蓝牙需要 BLUETOOTH_CONNECT 权限 &ndash;&gt;-->
+<!--    <uses-permission-->
+<!--        android:name="android.permission.BLUETOOTH_CONNECT"-->
+<!--        tools:targetApi="31" />-->
+<!--    &lt;!&ndash; Android12之后 不再需要 BLUETOOTH 权限 &ndash;&gt;-->
+<!--    <uses-permission-->
+<!--        android:name="android.permission.BLUETOOTH"-->
+<!--        android:maxSdkVersion="30" />-->
+<!--    &lt;!&ndash; Android12之后 不再需要 BLUETOOTH_ADMIN 权限 &ndash;&gt;-->
+<!--    <uses-permission-->
+<!--        android:name="android.permission.BLUETOOTH_ADMIN"-->
+<!--        android:maxSdkVersion="30" />-->
+
+<!--    &lt;!&ndash; 定位辅助（GPS互联）需要定位权限 &ndash;&gt;-->
+<!--    &lt;!&ndash; Android 6.0 及以后，Android 12之前，扫描蓝牙需要定位权限 &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />-->
+<!--    &lt;!&ndash; Android 10.0 及以后，Android 12之前，扫描蓝牙需要精确定位权限 &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />-->
+
+<!--    &lt;!&ndash; 下载固件等文件需要网络、存储权限 &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.INTERNET" />-->
+
+<!--    &lt;!&ndash; MTK Wearable 库需要 READ_PHONE_STATE 权限；要做来电通知也需要它 &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.READ_PHONE_STATE" />-->
+
+<!--    &lt;!&ndash; MTK Wearable 库中用到的 手表找手机时，震动功能 &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.VIBRATE" />-->
+
+<!--    &lt;!&ndash; 固件升级前台服务 &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />-->
+
+
+    <!-- Android13之前 图片选择需要 读外部存储的权限 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- 从相机拍照取照片需要相机权限 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+
+    <application
+        android:name=".KCTApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:largeHeap="true"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <meta-data
+            android:name="com.cqkct.fundo.sdk.appKey"
+            android:value="${FunDoSDK_APP_KEY}" />
+        <meta-data
+            android:name="com.cqkct.fundo.sdk.appSecret"
+            android:value="${FunDoSDK_APP_SECRET}" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service android:name=".KCTBluetoothService"/>
+
+        <activity android:name=".DeviceScanActivity"/>
+
+        <activity android:name=".LongSitActivity" />
+        <activity android:name=".GestureActivity" />
+        <activity android:name=".NightModeActivity" />
+        <activity android:name=".HeartRateMonitoringActivity" />
+
+        <activity android:name=".PushAGPSDataActivity" />
+        <activity android:name=".WatchFaceActivity" />
+
+        <activity android:name=".DfuActivity"/>
+        <service android:name=".DfuService" />
+        <activity android:name=".DfuNotificationActivity" android:launchMode="singleTask" />
+
+        <activity android:name=".BodyTemperatureMonitoringActivity" />
+
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+
+        <activity android:name=".MedicineRemindSettingActivity" />
+        <activity android:name=".PushNotificationActivity" />
+        <activity android:name=".EctActivity" />
+        <activity android:name=".RealECGActivity" />
+
+    </application>
+
+</manifest>
